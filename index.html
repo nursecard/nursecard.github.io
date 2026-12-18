@@ -71,6 +71,19 @@ section{padding:84px 0}
 .foto{aspect-ratio:5/4;display:grid;place-items:center;position:relative;background:var(--nevoa)}
 .foto svg{width:78%;height:78%;overflow:visible}
 .mod{display:grid;gap:4px;font-size:14px;font-weight:500;margin-top:8px}
+.foto[data-ver]{cursor:zoom-in}
+.verf{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--ameixa);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;z-index:1}
+.gal{position:fixed;inset:0;z-index:55;background:rgba(59,37,70,.6);display:grid;place-items:center;padding:16px}
+.gal[hidden]{display:none}
+.galbox{background:#fff;border-radius:26px;padding:18px;width:min(760px,100%);max-height:94vh;overflow:auto;display:grid;gap:12px}
+.galtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.galtop .x{background:var(--nevoa)}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho img{flex:0 0 100%;width:100%;aspect-ratio:5/4;object-fit:cover;scroll-snap-align:center;-webkit-user-drag:none;user-select:none}
+.galnav{display:flex;align-items:center;justify-content:center;gap:14px}
+.seta{width:44px;height:44px;border-radius:50%;border:1.5px solid #e2d6e8;background:#fff;font-size:24px;line-height:1;color:var(--ameixa)}
+.pontos{display:flex;gap:8px}.pontos i{width:9px;height:9px;border-radius:50%;background:#e2d6e8}.pontos i.on{background:var(--ameixa)}
+#galcap{text-align:center}
 .esp{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
 .chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #e2d6e8;background:#fff;color:var(--ameixa);font-size:14px;font-weight:500}
 .chip i{width:12px;height:12px;border-radius:50%}
@@ -361,17 +374,18 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
   <div class="resumo"><h3>Resumo do pedido</h3><div id="ritens"></div><div class="l"><span>Subtotal</span><span id="rsub"></span></div><div class="l"><span>Frete</span><span id="rfre">calcule pelo CEP</span></div><div class="l t"><span>Total</span><span id="rtot"></span></div><p class="ms" id="rnum"></p></div>
  </div>
 </div>
+<div class="gal" id="gal" hidden role="dialog" aria-modal="true" aria-labelledby="galt"><div class="galbox"><div class="galtop"><h3 id="galt"></h3><button class="x" id="galx" aria-label="Fechar">×</button></div><div class="trilho" id="trilho"></div><div class="galnav"><button class="seta" id="gprev" aria-label="Foto anterior">‹</button><div class="pontos" id="pontos"></div><button class="seta" id="gnext" aria-label="Próxima foto">›</button></div><p class="ms" id="galcap"></p><button class="btn" id="galadd">Adicionar à sacola</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
 const P=[
- {id:"c04",nome:"Coleção 04 · Sinais vitais",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#9ED9D0",preco:39.9,tag:"Novo",foto:"img/c04.jpg"},
- {id:"c01",nome:"Coleção 01 · Anamnese",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#F2B8C6",preco:39.9,tag:"Pré-venda",foto:"img/c01.jpg"},
- {id:"c02",nome:"Coleção 02 · Exame físico",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#F5C8A8",preco:39.9,tag:"Pré-venda",foto:"img/c02.jpg"},
- {id:"c03",nome:"Coleção 03 · Semiologia",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#EEEDC2",preco:39.9,tag:"Pré-venda",foto:"img/c03.jpg"},
- {id:"trio",nome:"Kit Básico · 01 + 02 + 03",desc:"As três primeiras coleções: 30 assuntos em 15 cartões frente e verso",cor:"#C7A2D6",preco:99.9,de:119.7,tag:"Mais vantajoso",trio:1,foto:"img/kit.jpg"},
+ {id:"c01",nome:"Coleção 01 · Anamnese",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#F2B8C6",preco:39.9,tag:"Pré-venda",foto:"img/c01.jpg",gal:["img/c01.jpg","img/c01-2.jpg","img/c01-3.jpg"]},
+ {id:"c02",nome:"Coleção 02 · Exame físico",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#F5C8A8",preco:39.9,tag:"Pré-venda",foto:"img/c02.jpg",gal:["img/c02.jpg","img/c02-2.jpg","img/c02-3.jpg"]},
+ {id:"c03",nome:"Coleção 03 · Semiologia",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#EEEDC2",preco:39.9,tag:"Pré-venda",foto:"img/c03.jpg",gal:["img/c03.jpg","img/c03-2.jpg","img/c03-3.jpg"]},
+ {id:"c04",nome:"Coleção 04 · Sinais vitais",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#9ED9D0",preco:39.9,tag:"Pré-venda",foto:"img/c04.jpg",gal:["img/c04.jpg","img/c04-2.jpg","img/c04-3.jpg"]},
+ {id:"trio",nome:"Kit Básico · 01 + 02 + 03",desc:"As três primeiras coleções: 30 assuntos em 15 cartões frente e verso",cor:"#C7A2D6",preco:99.9,de:119.7,tag:"Mais vantajoso",trio:1,foto:"img/kit.jpg",gal:["img/kit.jpg","img/c01-3.jpg","img/c02-3.jpg","img/c03-3.jpg"]},
  {id:"rev",nome:"Caixa de revisão",desc:"Flashcards horizontais em caixa, por especialidade. Escolha a sua:",cor:"#C7A2D6",tag:"Em breve",breve:1,rev:1},
  {id:"jogo",nome:"Cards de jogo personalizados",desc:"Caixa com divisórias e cards de jogo nos temas que você escolher, para jogar com a turma no estágio ou na faculdade",cor:"#F2B8C6",tag:"Em breve",breve:1,svg:"jogo"},
  {id:"capa",nome:"Capa de celular para flashcard",desc:"Capa transparente com bolso aberto em cima para encaixar o seu NurseCard e trocar por setor de estágio. Cartão vendido à parte.",cor:"#9ED9D0",preco:27.9,tag:"Novo",svg:"capa",modelo:1}
@@ -415,7 +429,7 @@ const prod=k=>{const [id,m]=k.split("|"),p=P.find(x=>x.id==id);return m?{...p,no
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const card=(c,n)=>`<g filter="url(#ps)"><rect x="${30+n}" y="${20+n}" width="120" height="164" rx="14" fill="#fffdf7"/><path d="M${30+n} ${34+n}a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v12H${30+n}Z" fill="${c}"/><rect x="${44+n}" y="${86+n}" width="70" height="6" rx="3" fill="#e6e0e9"/><rect x="${44+n}" y="${98+n}" width="52" height="6" rx="3" fill="#e6e0e9"/><text x="${44+n}" y="${72+n}" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">NurseCard</text></g>`;
 const img=p=>`<svg viewBox="0 0 200 220"><defs><filter id="ps" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3B2546" flood-opacity=".25"/></filter></defs><ellipse cx="100" cy="206" rx="70" ry="7" fill="#3B2546" opacity=".12"/>${p.trio?`<g transform="rotate(-10 90 110)">${card("#F2B8C6",-14)}</g><g transform="rotate(6 110 110)">${card("#9ED9D0",8)}</g>${card("#EEEDC2",0)}`:`<g transform="rotate(-6 100 110)">${card(p.cor,6)}</g>${card(p.cor,0)}`}</svg>`;
-document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto"${p.rev?' id="fotorev"':""}>${p.rev?caixa(...ESP[0]):p.svg=="capa"?capaSVG():p.svg=="jogo"?jogoSVG():p.foto?`<img src="${p.foto}" alt="${p.nome} no crachá" loading="lazy">`:img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3>${p.nome}</h3><small>${p.desc}</small>${p.rev?`<div class="esp" role="radiogroup" aria-label="Especialidade">${ESP.map((e,i)=>`<button type="button" class="chip${i?"":" on"}" data-esp="${i}" role="radio" aria-checked="${!i}"><i style="background:${e[1]}"></i>${e[0]}</button>`).join("")}</div>`:""}${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.modelo?`<label class="mod">Modelo do seu celular<input id="mod-${p.id}" placeholder="Ex.: iPhone 13, Galaxy A54" autocomplete="off"></label>`:""}${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
+document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto"${p.rev?' id="fotorev"':""}${p.gal?` data-ver="${p.id}" role="button" tabindex="0" aria-label="Ver fotos de ${p.nome}"`:""}>${p.gal?`<span class="verf">Ver ${p.gal.length} fotos</span>`:""}${p.rev?caixa(...ESP[0]):p.svg=="capa"?capaSVG():p.svg=="jogo"?jogoSVG():p.foto?`<img src="${p.foto}" alt="${p.nome} no crachá" loading="lazy">`:img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3${p.gal?` data-ver="${p.id}" style="cursor:pointer"`:""}>${p.nome}</h3><small>${p.desc}</small>${p.rev?`<div class="esp" role="radiogroup" aria-label="Especialidade">${ESP.map((e,i)=>`<button type="button" class="chip${i?"":" on"}" data-esp="${i}" role="radio" aria-checked="${!i}"><i style="background:${e[1]}"></i>${e[0]}</button>`).join("")}</div>`:""}${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.modelo?`<label class="mod">Modelo do seu celular<input id="mod-${p.id}" placeholder="Ex.: iPhone 13, Galaxy A54" autocomplete="off"></label>`:""}${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
 
 document.getElementById("fx").innerHTML=Array(2).fill(["Chega de esquecer","Memória que cabe no bolso","Estudar também é cuidar","Feito para o plantão","Envio para todo o Brasil"].map(t=>`<span>${t}</span><i>●</i>`).join("")).join("");
 
@@ -521,6 +535,20 @@ $("pcar").onclick=async()=>{const fr=freteSel();if(!LOJA.infinitepay){$("caravis
  try{const r=await fetch("https://api.checkout.infinitepay.io/links",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({handle:LOJA.infinitepay,items,order_nsu:S.num,redirect_url:location.href.split("#")[0]+"#obrigada",customer:{name:$("fn").value,email:$("fe").value,phone_number:"+55"+$("ft").value.replace(/\D/g,"")}})});const j=await r.json();const acha=o=>{if(typeof o=="string")return /^https:\/\//.test(o)&&/infinitepay|checkout/.test(o)?o:null;if(o&&typeof o=="object")for(const v of Object.values(o)){const x=acha(v);if(x)return x}return null};const u=j.url||j.link||j.checkout_url||acha(j);if(!u)throw 0;location.href=u}
  catch{$("caraviso").textContent="Não foi possível abrir o pagamento agora. Tente o Pix ou fale com a gente: "+LOJA.email}finally{$("pcar").disabled=false}};
 $("cpix").onclick=async()=>{if(!$("pixtxt").value)return toast("Chave Pix ainda não cadastrada");try{await navigator.clipboard.writeText($("pixtxt").value);toast("Código Pix copiado")}catch{$("pixtxt").select();toast("Selecione e copie o código")}};
+const CAP=["Foto do produto","Exemplo de cartão (conteúdo completo só no cartão)","Os assuntos da coleção"];
+let gp=null;
+const gi=()=>Math.round($("trilho").scrollLeft/$("trilho").clientWidth);
+const gdot=()=>{const i=gi();[...$("pontos").children].forEach((d,k)=>d.classList.toggle("on",k==i));$("galcap").textContent=gp.id=="trio"?(i?"Assuntos da Coleção 0"+i:"Foto do produto"):CAP[i]||""};
+const gir=i=>{const t=$("trilho");t.scrollTo({left:Math.max(0,Math.min(gp.gal.length-1,i))*t.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+const abreGal=id=>{gp=P.find(x=>x.id==id);$("galt").textContent=gp.nome;$("trilho").innerHTML=gp.gal.map((u,i)=>`<img src="${u}" alt="${gp.nome}, foto ${i+1}" draggable="false" oncontextmenu="return false">`).join("");$("pontos").innerHTML=gp.gal.map(()=>"<i></i>").join("");$("gal").hidden=false;$("trilho").scrollLeft=0;gdot();$("galx").focus()};
+const fechaGal=()=>{$("gal").hidden=true};
+$("trilho").addEventListener("scroll",()=>gdot(),{passive:true});
+$("gprev").onclick=()=>gir(gi()-1);$("gnext").onclick=()=>gir(gi()+1);
+$("galx").onclick=fechaGal;$("gal").onclick=e=>{if(e.target.id=="gal")fechaGal()};
+$("galadd").onclick=()=>{const id=gp.id;fechaGal();S.c[id]=(S.c[id]||0)+1;draw();save();abre(true)};
+document.addEventListener("click",e=>{const v=e.target.closest("[data-ver]");if(v)abreGal(v.dataset.ver)});
+document.addEventListener("keydown",e=>{if($("gal").hidden)return;if(e.key=="Escape")fechaGal();if(e.key=="ArrowRight")gir(gi()+1);if(e.key=="ArrowLeft")gir(gi()-1);if(e.key=="Enter"&&e.target.dataset?.ver)abreGal(e.target.dataset.ver)});
+document.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.dataset?.ver){e.preventDefault();abreGal(e.target.dataset.ver)}});
 const start=d=>{if(d&&d.c)S=d;if(S.mp=="cartao")document.querySelector('[name=mp][value=cartao]').checked=true;if(S.f)F.forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i]});draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
