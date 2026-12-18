@@ -150,6 +150,10 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 0 20px;color:var(--sub);max-width:60em}
 
 /* insta */
+.refs{background:var(--nevoa)}
+.fontes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fontes li{background:#fff;border-radius:18px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.fontes b{font-family:Jost;font-size:17px;font-weight:600}.fontes span{color:var(--sub);font-size:14px}
 .insta{background:var(--lilas);text-align:center}
 .insta h2{max-width:16em;margin:0 auto}
 .insta p{margin:16px auto 28px;max-width:32em;font-size:18px}
@@ -307,6 +311,14 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
   </div>
 </section>
 
+<section class="refs" id="referencias">
+  <div class="wrap">
+    <div class="cab"><h2>Conteúdo com base em fontes confiáveis</h2><p>Cada cartão é conferido em protocolos oficiais, diretrizes atualizadas e livros de referência da enfermagem.</p></div>
+    <ul class="fontes" id="fontes"></ul>
+    <p class="nota">Citamos estas instituições e obras como referência do conteúdo. A NurseCard não tem vínculo com elas. Material de estudo: siga sempre o protocolo da sua instituição.</p>
+  </div>
+</section>
+
 <section class="insta">
   <div class="wrap">
     <h2>Acompanhe os bastidores no Instagram</h2>
@@ -319,7 +331,7 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#inicio"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#EEEDC2"/><rect x="310" y="228" width="460" height="624" rx="98" fill="#C7A2D6"/><circle cx="540" cy="368" r="57" fill="#EEEDC2"/><path d="M445 528 593 666V538h41v217L486 617v128h-41Z" fill="#EEEDC2"/></svg>NurseCard</a><p style="margin-top:12px">Memória que cabe no bolso.</p></div>
-    <div><h4>Loja</h4><ul><li><a href="#colecoes">Coleções</a></li><li><a href="#como">Pré-venda e prazos</a></li><li><a href="#duvidas">Trocas e envio</a></li></ul></div>
+    <div><h4>Loja</h4><ul><li><a href="#colecoes">Coleções</a></li><li><a href="#referencias">Nossas referências</a></li><li><a href="#como">Pré-venda e prazos</a></li><li><a href="#duvidas">Trocas e envio</a></li></ul></div>
     <div><h4>Contato</h4><ul><li>Instagram @usenursecard</li><li>nursecard16@gmail.com</li><li>WhatsApp em breve</li></ul></div>
     <div><h4>Pagamento</h4><ul><li>Pix</li><li>Cartão de crédito em até 4x</li><li>Frete pelos Correios</li></ul></div>
     <p class="base">Material de estudo. Não substitui protocolos institucionais nem supervisão. · CNPJ a definir</p>
@@ -426,6 +438,17 @@ ${[["#F2B8C6","Desafio",0],["#F7D98B","Verdade ou mito",1],["#9ED9D0","Quiz",2],
 <text x="200" y="233" text-anchor="middle" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">Cards de jogo</text>
 <text x="200" y="270" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="15" fill="#3B2546">personalizado com os seus temas</text></g></svg>`;
 const prod=k=>{const [id,m]=k.split("|"),p=P.find(x=>x.id==id);return m?{...p,nome:p.nome+" · "+m}:p};
+document.getElementById("fontes").innerHTML=[
+ ["Ministério da Saúde","Cadernos de Atenção Básica, Guia Alimentar, AIDPI e protocolos oficiais"],
+ ["COFEN","Resolução 736/2024: Processo de Enfermagem"],
+ ["Sociedade Brasileira de Cardiologia","Diretriz Brasileira de Hipertensão Arterial 2025"],
+ ["Sociedade Brasileira de Pediatria","Febre na criança, reanimação neonatal e teste do coraçãozinho"],
+ ["Sociedade Brasileira de Diabetes","Diretriz de glicemia e hipoglicemia"],
+ ["EBSERH","Procedimentos operacionais de hospitais universitários (Morse e Braden)"],
+ ["Organização Mundial da Saúde","IMC e diretrizes de atividade física"],
+ ["American Heart Association","Diretrizes de RCP e PALS"],
+ ["Livros de referência","Porto, Semiologia Médica · Potter & Perry, Fundamentos de Enfermagem"]
+].map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const card=(c,n)=>`<g filter="url(#ps)"><rect x="${30+n}" y="${20+n}" width="120" height="164" rx="14" fill="#fffdf7"/><path d="M${30+n} ${34+n}a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v12H${30+n}Z" fill="${c}"/><rect x="${44+n}" y="${86+n}" width="70" height="6" rx="3" fill="#e6e0e9"/><rect x="${44+n}" y="${98+n}" width="52" height="6" rx="3" fill="#e6e0e9"/><text x="${44+n}" y="${72+n}" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">NurseCard</text></g>`;
 const img=p=>`<svg viewBox="0 0 200 220"><defs><filter id="ps" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3B2546" flood-opacity=".25"/></filter></defs><ellipse cx="100" cy="206" rx="70" ry="7" fill="#3B2546" opacity=".12"/>${p.trio?`<g transform="rotate(-10 90 110)">${card("#F2B8C6",-14)}</g><g transform="rotate(6 110 110)">${card("#9ED9D0",8)}</g>${card("#EEEDC2",0)}`:`<g transform="rotate(-6 100 110)">${card(p.cor,6)}</g>${card(p.cor,0)}`}</svg>`;
