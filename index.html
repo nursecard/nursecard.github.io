@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NurseCard · Loja</title>
+<meta name="claude:search" content="Site de vendas da NurseCard, marca de flashcards físicos de bolso para estudantes e profissionais de enfermagem. A visitante vê as coleções de cartões para crachá, adiciona kits ao carrinho e entende como funciona a pré-venda e o envio. Visual pastel lilás e amarelo manteiga, no estilo de uma loja virtual de papelaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&display=swap">
+<style>
+:root{color-scheme:light;--lilas:#C7A2D6;--lilas2:#b48cc6;--nevoa:#efe6f3;--mant:#EEEDC2;--mant2:#f6f5dc;--ameixa:#3B2546;--off:#fbf8f2;--txt:#3B2546;--sub:#6d5a78}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--off);color:var(--txt);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Jost,system-ui,sans-serif;margin:0;line-height:1.05}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ameixa);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--ameixa);color:#fff;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 18px rgba(59,37,70,.25)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(59,37,70,.3)}
+.btn.ghost{background:transparent;color:var(--ameixa);box-shadow:inset 0 0 0 2px var(--ameixa)}
+.btn:disabled{background:#cbbfd1;box-shadow:none;cursor:default;transform:none}
+
+/* topo */
+.aviso{background:var(--ameixa);color:var(--mant);text-align:center;font-size:14px;padding:9px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(199,162,214,.94);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:600;text-decoration:none;color:var(--ameixa)}
+.logo svg{width:44px;height:44px}
+nav{display:flex;gap:26px;margin-left:auto;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.sacola{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--ameixa);color:#fff;display:grid;place-items:center}
+.sacola span{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--mant);color:var(--ameixa);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+@media(max-width:760px){nav{display:none}.sacola{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--lilas);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:30px;min-height:min(640px,82vh);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(40px,6.2vw,68px);font-weight:600;color:var(--ameixa)}
+.hero .lead{font-size:19px;margin:20px 0 28px;max-width:30em}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14px;font-weight:500}
+.selos b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mant);margin-right:6px;font-size:12px}
+.cena{position:relative;aspect-ratio:1/1;max-height:600px;width:100%}
+.cena svg{width:100%;height:100%;overflow:visible}
+.hero::after{content:"";position:absolute;right:-10%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:left;min-height:0}.cena{max-width:440px;margin:0 auto;order:-1}}
+
+/* faixa */
+.faixa{background:var(--mant);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:Jost;font-weight:500;font-size:18px}
+.faixa div{display:inline-block;animation:corre 30s linear infinite}
+.faixa i{font-style:normal;margin:0 22px;opacity:.5}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+section{padding:84px 0}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:40px}
+.cab p{max-width:34em;color:var(--sub);font-size:17px}
+
+/* produtos */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.prod{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(59,37,70,.06),0 18px 40px -24px rgba(59,37,70,.35);transition:transform .2s}
+.prod:hover{transform:translateY(-4px)}
+.foto{aspect-ratio:5/4;display:grid;place-items:center;position:relative;background:var(--nevoa)}
+.foto svg{width:78%;height:78%;overflow:visible}
+.tag{position:absolute;top:14px;left:14px;background:var(--ameixa);color:var(--mant);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.tag.breve{background:#fff;color:var(--ameixa)}
+.info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info small{color:var(--sub);font-size:14px}
+.preco{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:10px}
+.preco strong{font-family:Jost;font-size:28px;font-weight:600}
+.preco span{color:var(--sub);font-size:14px}
+.info .btn{width:100%;margin-top:6px}
+.nota{font-size:13px;color:var(--sub);margin-top:18px}
+
+/* como funciona */
+.como{background:var(--ameixa);color:#fff}
+.como .cab p{color:#e3d6ea}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.passo{background:rgba(255,255,255,.07);border-radius:24px;padding:26px}
+.passo .n{width:52px;height:52px;border-radius:16px;background:var(--mant);color:var(--ameixa);display:grid;place-items:center;font-family:Jost;font-weight:600;font-size:22px;margin-bottom:18px}
+.passo p{color:#e3d6ea;margin-top:8px}
+.linha{display:flex;align-items:center;gap:10px;margin-top:40px;flex-wrap:wrap;font-size:15px}
+.linha .bar{flex:1;min-width:200px;height:12px;border-radius:6px;background:rgba(255,255,255,.12);display:flex;overflow:hidden}
+.linha .bar i{display:block;height:100%}
+
+/* niveis */
+.niveis{background:var(--nevoa)}
+.nv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.nv article{background:#fff;border-radius:24px;padding:24px}
+.mini{border-radius:14px;border:1px solid #ece6ef;overflow:hidden;margin-bottom:18px;box-shadow:0 10px 24px -16px rgba(59,37,70,.4)}
+.mini header{position:static;background:var(--mant);display:flex;justify-content:space-between;padding:8px 12px;font-size:12px;font-weight:700;backdrop-filter:none}
+.mini div{padding:16px 12px 22px;background:var(--off)}
+.mini div b{font-family:Jost;display:block;font-size:17px}
+.mini div i{display:block;height:8px;border-radius:4px;background:#e6e0e9;margin-top:10px;width:70%}
+.mini div i+i{width:45%}
+.est{color:var(--ameixa);letter-spacing:2px}
+
+/* uso */
+.uso .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.bloco{border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:12px;min-height:280px}
+.bloco.a{background:var(--lilas)}
+.bloco.b{background:var(--mant)}
+.bloco.c{background:#fff;box-shadow:inset 0 0 0 2px var(--nevoa)}
+.bloco p{font-size:17px}
+.bloco .big{font-family:Jost;font-size:58px;font-weight:600;line-height:1}
+
+/* sobre */
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.retrato{aspect-ratio:4/5;border-radius:32px;background:var(--mant);display:grid;place-items:center;position:relative;overflow:hidden}
+.retrato svg{width:70%}
+.retrato small{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:var(--ameixa)}
+.sobre p{font-size:18px;margin-top:16px;color:var(--sub)}
+.sobre p.serif{font-size:30px;color:var(--ameixa);line-height:1.2}
+@media(max-width:760px){.sobre .wrap{grid-template-columns:1fr}.retrato{max-width:380px}}
+
+/* faq */
+.faq{background:#fff}
+details{border-bottom:1px solid #eee5f1;padding:4px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-family:Jost;font-size:20px;font-weight:500;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--sub);max-width:60em}
+
+/* insta */
+.insta{background:var(--lilas);text-align:center}
+.insta h2{max-width:16em;margin:0 auto}
+.insta p{margin:16px auto 28px;max-width:32em;font-size:18px}
+
+footer{background:var(--ameixa);color:#e3d6ea;padding:56px 0 34px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px}
+footer .logo{color:var(--mant)}
+footer h4{font-family:Jost;color:#fff;margin:0 0 10px;font-size:17px;font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.base{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:20px;font-size:13px}
+
+/* carrinho */
+.veu{position:fixed;inset:0;background:rgba(59,37,70,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.veu.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--off);z-index:41;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+aside.on{transform:none}
+aside .topo{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;background:var(--lilas)}
+aside .topo h3{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.6);font-size:22px}
+.itens{flex:1;overflow:auto;padding:12px 22px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eee5f1}
+.item .mi{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--nevoa)}
+.item .mi svg{width:70%;height:70%}
+.item b{font-family:Jost;font-weight:500;display:block}
+.item small{color:var(--sub)}
+.qtd{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qtd button{width:34px;height:34px;border-radius:50%;border:1px solid #d9cde0;background:#fff}
+.vazio{text-align:center;color:var(--sub);padding:60px 10px}
+.rodape{padding:20px 22px 26px;border-top:1px solid #eee5f1;display:grid;gap:10px;background:#fff}
+.rodape .l{display:flex;justify-content:space-between}
+.rodape .tot{font-family:Jost;font-size:22px;font-weight:600}
+.rodape small{color:var(--sub)}
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:50;padding:20px;background:rgba(59,37,70,.5)}
+.modal[hidden]{display:none}
+.modal form{background:#fff;border-radius:26px;padding:26px;width:min(440px,100%);max-height:92vh;overflow:auto;display:grid;gap:12px}
+.mt{display:flex;justify-content:space-between;align-items:center}.mt .x{background:var(--nevoa)}
+.ms{color:var(--sub);font-size:15px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+input{font:inherit;font-size:16px;min-height:46px;border-radius:14px;border:1px solid #d9cde0;padding:0 14px;background:var(--off);color:var(--txt)}
+pre{margin:0;background:var(--mant2);border-radius:14px;padding:14px;font:14px/1.5 "DM Sans",sans-serif;white-space:pre-wrap}
+.co{position:fixed;inset:0;z-index:45;background:var(--off);overflow:auto}
+.cotop{background:var(--lilas);position:sticky;top:0;z-index:2}.cotop .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.etapas{display:flex;gap:8px;margin:0 0 0 auto;padding:0;list-style:none;font-size:14px;font-weight:700}
+.etapas li{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.5)}.etapas li.on{background:var(--ameixa);color:#fff}
+.cogrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;padding-top:36px;padding-bottom:60px;align-items:start}
+.cogrid h2{font-size:32px;margin-bottom:18px}
+.campos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.w1{grid-column:span 1}.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:1/-1}
+@media(max-width:820px){.cogrid{grid-template-columns:1fr}.resumo{order:-1}.campos{grid-template-columns:repeat(2,minmax(0,1fr))}.w3,.w4{grid-column:1/-1}.w2{grid-column:span 2}.w1{grid-column:span 1}.etapas{display:none}.cotop .x{margin-left:auto}}
+.fretes{display:grid;gap:8px}
+.fr{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #eee5f1;border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px}
+.fr:has(input:checked){border-color:var(--ameixa)}
+.fr input{min-height:0;width:20px;height:20px;accent-color:var(--ameixa)}
+.fr span{flex:1}.fr small{display:block;color:var(--sub)}.fr b{font-family:Jost;font-size:18px}
+.resumo{background:#fff;border-radius:24px;padding:24px;display:grid;gap:10px;box-shadow:0 18px 40px -28px rgba(59,37,70,.4)}
+.resumo .l{display:flex;justify-content:space-between}.resumo .t{font-family:Jost;font-size:22px;font-weight:600;border-top:1px solid #eee5f1;padding-top:10px}
+.ri{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.pix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fff;border-radius:22px;padding:20px;margin:16px 0}
+@media(max-width:520px){.pix{grid-template-columns:1fr;justify-items:center}}
+.qr{width:180px;height:180px;display:grid;place-items:center;background:var(--mant2);border-radius:14px;text-align:center;font-size:13px;padding:10px;color:var(--sub)}
+.qr img,.qr canvas{width:180px!important;height:180px!important}
+textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid #d9cde0;padding:10px;background:var(--off);resize:none;margin-bottom:10px;word-break:break-all}
+.cartao{display:flex;justify-content:space-between;background:#fff;border-radius:16px;padding:14px 18px;color:var(--sub)}
+.acoes2{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.calc{margin-top:28px;background:var(--mant);border-radius:24px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:12px;align-items:center}
+.calc .fretes{grid-column:1/-1}
+@media(max-width:640px){.calc{grid-template-columns:minmax(0,1fr) auto}.calc>div:first-child{grid-column:1/-1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ameixa);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .3s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="aviso">Pré-venda aberta · envio para todo o Brasil</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="NurseCard, início"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#EEEDC2"/><rect x="310" y="228" width="460" height="624" rx="98" fill="#C7A2D6"/><circle cx="540" cy="368" r="57" fill="#EEEDC2"/><path d="M445 528 593 666V538h41v217L486 617v128h-41Z" fill="#EEEDC2"/></svg>NurseCard</a>
+    <nav><a href="#colecoes">Produtos</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a></nav>
+    <button class="sacola" id="abrir" aria-label="Abrir sacola"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cont">0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Chega de esquecer: memória que cabe no bolso.</h1>
+      <p class="lead">Flashcards de enfermagem para consultar, revisar e até jogar com a turma. No estágio, no plantão ou na faculdade, a resposta está a um cartão de distância.</p>
+      <div class="acoes"><a class="btn" href="#colecoes">Garanta o seu</a><a class="btn ghost" href="#como">Como funciona</a></div>
+      <div class="selos"><span><b>✓</b>Pix ou cartão em até 4x</span><span><b>✓</b>Envio para todo o Brasil</span><span><b>✓</b>Para estudantes e enfermeiros</span></div>
+    </div>
+    <div class="cena" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <filter id="sb" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#3B2546" flood-opacity=".28"/></filter>
+          <filter id="ss" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3B2546" flood-opacity=".22"/></filter>
+          <linearGradient id="fita" x1="0" x2="1"><stop offset="0" stop-color="#3B2546"/><stop offset=".5" stop-color="#5a3d68"/><stop offset="1" stop-color="#3B2546"/></linearGradient>
+          <linearGradient id="brilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="papel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3efe6"/></linearGradient>
+        </defs>
+        <ellipse cx="250" cy="472" rx="170" ry="16" fill="#3B2546" opacity=".14"/>
+        <path d="M196 -10 C 200 60, 230 90, 250 112 M304 -10 C 300 60, 270 90, 250 112" stroke="url(#fita)" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <rect x="236" y="104" width="28" height="30" rx="6" fill="#d9d4c4" filter="url(#ss)"/>
+        <circle cx="250" cy="146" r="9" fill="none" stroke="#bdb7a6" stroke-width="5"/>
+        <!-- cartões atrás -->
+        <g transform="rotate(-9 250 300)" filter="url(#sb)"><rect x="150" y="150" width="200" height="280" rx="22" fill="url(#papel)"/><path d="M150 172a22 22 0 0 1 22-22h156a22 22 0 0 1 22 22v24H150Z" fill="#9ED9D0"/></g>
+        <g transform="rotate(7 250 300)" filter="url(#sb)"><rect x="150" y="150" width="200" height="280" rx="22" fill="url(#papel)"/><path d="M150 172a22 22 0 0 1 22-22h156a22 22 0 0 1 22 22v24H150Z" fill="#F2B8C6"/></g>
+        <!-- cartão da frente -->
+        <g filter="url(#sb)">
+          <rect x="150" y="150" width="200" height="280" rx="22" fill="url(#papel)"/>
+          <path d="M150 172a22 22 0 0 1 22-22h156a22 22 0 0 1 22 22v24H150Z" fill="#EEEDC2"/>
+          <text x="166" y="178" font-family="Jost" font-weight="700" font-size="11.5" fill="#3B2546">C01 · ANAMNESE</text>
+          <text x="272" y="178" font-family="Jost" font-size="12" fill="#3B2546">★</text><text x="284" y="178" font-family="Jost" font-size="12" fill="#3B2546" opacity=".3">★★</text>
+          <text x="322" y="178" font-family="Jost" font-weight="700" font-size="11.5" fill="#3B2546">01</text>
+          <circle cx="250" cy="146" r="0"/>
+          <text x="168" y="236" font-family="Jost" font-weight="600" font-size="22" fill="#3B2546">Título do</text>
+          <text x="168" y="262" font-family="Jost" font-weight="600" font-size="22" fill="#3B2546">conceito</text>
+          <text x="168" y="284" font-family="DM Sans" font-size="12" fill="#6d5a78">a pergunta vem na frente</text>
+          <rect x="168" y="306" width="128" height="8" rx="4" fill="#e6e0e9"/><rect x="168" y="322" width="96" height="8" rx="4" fill="#e6e0e9"/><rect x="168" y="338" width="112" height="8" rx="4" fill="#e6e0e9"/>
+          <circle cx="312" cy="236" r="20" fill="#EEEDC2" opacity=".8"/><circle cx="312" cy="236" r="8" fill="#fffdf7"/>
+          <text x="168" y="410" font-family="Jost" font-weight="600" font-size="13" fill="#3B2546">NurseCard</text>
+          <circle cx="328" cy="406" r="6" fill="#C7A2D6"/>
+          <rect x="150" y="150" width="200" height="280" rx="22" fill="url(#brilho)"/>
+          <rect x="150.5" y="150.5" width="199" height="279" rx="21.5" fill="none" stroke="#fff" stroke-opacity=".7"/>
+        </g>
+        <!-- furo do crachá -->
+        <rect x="236" y="158" width="28" height="8" rx="4" fill="#C7A2D6" opacity=".9"/>
+        <!-- figurinha -->
+        <g transform="rotate(14 400 400)" filter="url(#ss)"><circle cx="400" cy="400" r="40" fill="#fff"/><circle cx="400" cy="400" r="32" fill="#EEEDC2" stroke="#3B2546" stroke-width="2.5"/><path d="M386 396c0-8 6-12 14-6 8-6 14-2 14 6 0 9-14 18-14 18s-14-9-14-18Z" fill="#F2B8C6" stroke="#3B2546" stroke-width="2.5"/></g>
+        <g transform="rotate(-10 96 360)" filter="url(#ss)"><rect x="40" y="332" width="124" height="50" rx="14" fill="#fff"/><text x="102" y="364" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="17" fill="#3B2546">estudar é cuidar</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div id="fx"></div></div>
+
+<section id="colecoes">
+  <div class="wrap">
+    <div class="cab">
+      <h2>Nossos produtos</h2>
+      <p>Começamos pelos cartões de bolso para o crachá. Cada coleção traz 10 cartões, do básico ao avançado, com cartão de instruções e figurinha de brinde.</p>
+    </div>
+    <div class="grade" id="grade"></div>
+    <form class="calc" id="calc"><div><h3>Calcule seu frete</h3><p class="ms">Enviamos pelos Correios para todo o Brasil.</p></div><input id="cc" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="Seu CEP"><button class="btn" type="submit">Calcular</button><div id="ccres" class="fretes"></div></form>
+    <p class="nota">Preços, prazos e coleções são de exemplo nesta prévia, até você definir os valores finais.</p>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <div class="wrap">
+    <div class="cab">
+      <h2>Como a pré-venda funciona</h2>
+      <p>Cada kit é produzido para você. Assim a gente garante qualidade e não desperdiça material.</p>
+    </div>
+    <div class="passos" id="passos"></div>
+    <div class="linha"><span>Pedido</span><div class="bar"><i style="width:8%;background:#EEEDC2"></i><i style="width:62%;background:#C7A2D6"></i><i style="width:30%;background:#9ED9D0"></i></div><span>Na sua casa</span></div>
+  </div>
+</section>
+
+<section class="niveis">
+  <div class="wrap">
+    <div class="cab">
+      <h2>Estrelas no topo de cada cartão</h2>
+      <p>Você sabe na hora o nível do conteúdo e começa pelo fácil.</p>
+    </div>
+    <div class="nv" id="nv"></div>
+  </div>
+</section>
+
+<section class="uso">
+  <div class="wrap">
+    <div class="bloco a"><span class="big">1 mão</span><h3>Do tamanho do crachá</h3><p>Fica preso no cordão ou no bolso do jaleco. Você consulta com uma mão só.</p></div>
+    <div class="bloco b"><span class="big">10</span><h3>Cartões por coleção</h3><p>Frente com a pergunta, verso com a resposta. Leia, responda e só depois vire.</p></div>
+    <div class="bloco c"><span class="big">3</span><h3>Níveis de estudo</h3><p>Separe em “já sei” e “revisar” e acompanhe seu avanço até a prova ou o plantão.</p></div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <div class="retrato"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#EEEDC2"/><rect x="310" y="228" width="460" height="624" rx="98" fill="#C7A2D6"/><circle cx="540" cy="368" r="57" fill="#EEEDC2"/><path d="M445 528 593 666V538h41v217L486 617v128h-41Z" fill="#EEEDC2"/></svg><small>espaço para a sua foto</small></div>
+    <div>
+      <h2>Feito por quem vive o estágio</h2>
+      <p>A NurseCard nasceu nos estágios e plantões, quando faltava uma informação rápida e prática na hora certa. Em vez de folhear um livro, você puxa um cartão do crachá.</p>
+      <p class="serif">“Estudar também é cuidar.”</p>
+      <p>Amanda, estudante de Enfermagem e criadora da NurseCard.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="cab"><h2>Dúvidas frequentes</h2></div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="insta">
+  <div class="wrap">
+    <h2>Acompanhe os bastidores no Instagram</h2>
+    <p>Novas coleções, dicas de estudo e a abertura de cada lote de pré-venda.</p>
+    <a class="btn" href="https://www.instagram.com/usenursecard/">Seguir @usenursecard</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#inicio"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#EEEDC2"/><rect x="310" y="228" width="460" height="624" rx="98" fill="#C7A2D6"/><circle cx="540" cy="368" r="57" fill="#EEEDC2"/><path d="M445 528 593 666V538h41v217L486 617v128h-41Z" fill="#EEEDC2"/></svg>NurseCard</a><p style="margin-top:12px">Memória que cabe no bolso.</p></div>
+    <div><h4>Loja</h4><ul><li><a href="#colecoes">Coleções</a></li><li><a href="#como">Pré-venda e prazos</a></li><li><a href="#duvidas">Trocas e envio</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li>Instagram @usenursecard</li><li>nursecard16@gmail.com</li><li>WhatsApp em breve</li></ul></div>
+    <div><h4>Pagamento</h4><ul><li>Pix</li><li>Cartão de crédito em até 4x</li><li>Frete pelos Correios</li></ul></div>
+    <p class="base">Material de estudo. Não substitui protocolos institucionais nem supervisão. · CNPJ a definir</p>
+  </div>
+</footer>
+
+<div class="veu" id="veu"></div>
+<aside id="cart" aria-label="Sacola">
+  <div class="topo"><h3>Sua sacola</h3><button class="x" id="fechar" aria-label="Fechar">×</button></div>
+  <div class="itens" id="itens"></div>
+  <div class="rodape">
+    <div class="l"><span>Subtotal</span><span class="tot" id="sub">R$ 0,00</span></div>
+    <small>Frete e pagamento na próxima etapa.</small>
+    <button class="btn" id="fim" disabled>Comprar</button>
+  </div>
+</aside>
+<div class="co" id="co" hidden role="dialog" aria-label="Finalizar compra">
+ <div class="cotop"><div class="wrap"><a class="logo" href="#inicio" id="cosair"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#EEEDC2"/><rect x="310" y="228" width="460" height="624" rx="98" fill="#C7A2D6"/><circle cx="540" cy="368" r="57" fill="#EEEDC2"/><path d="M445 528 593 666V538h41v217L486 617v128h-41Z" fill="#EEEDC2"/></svg>NurseCard</a><ol class="etapas"><li id="e1" class="on">Entrega</li><li id="e2">Pagamento</li></ol><button class="x" id="ok" aria-label="Fechar">×</button></div></div>
+ <div class="wrap cogrid">
+  <form id="ped" autocomplete="on">
+   <div id="passo1">
+    <h2>Para onde vamos enviar?</h2>
+    <div class="campos">
+     <label class="w2">CEP<input id="fc" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+     <div class="w4 fretes" id="fretes"><p class="ms">Digite o CEP para ver as opções de frete.</p></div>
+     <label class="w4">Nome completo<input id="fn" required autocomplete="name"></label>
+     <label class="w2">E-mail<input id="fe" type="email" required autocomplete="email"></label>
+     <label class="w2">Celular<input id="ft" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000"></label>
+     <label class="w3">Rua<input id="fr" required autocomplete="address-line1"></label>
+     <label class="w1">Número<input id="fnum" required></label>
+     <label class="w2">Complemento<input id="fcp" autocomplete="address-line2"></label>
+     <label class="w2">Bairro<input id="fb" required></label>
+     <label class="w3">Cidade<input id="fci" required autocomplete="address-level2"></label>
+     <label class="w1">UF<input id="fuf" required maxlength="2" autocomplete="address-level1"></label>
+    </div>
+    <button class="btn" type="submit">Ir para o pagamento</button>
+   </div>
+   <div id="passo2" hidden>
+    <h2>Como você quer pagar?</h2>
+    <div class="fretes metodos"><label class="fr"><input type="radio" name="mp" value="pix" checked><span>Pix<small>Aprovação na hora</small></span><b id="mpix"></b></label><label class="fr"><input type="radio" name="mp" value="cartao"><span>Cartão de crédito<small id="parc"></small></span><b id="mcar"></b></label></div>
+    <div id="boxpix">
+    <p class="ms" style="margin-top:16px">Aponte a câmera do app do banco para o QR Code ou use o Pix copia e cola. O valor já vem preenchido.</p>
+    <div class="pix"><div id="qr" class="qr"></div><div><textarea id="pixtxt" readonly rows="4" aria-label="Pix copia e cola"></textarea><button class="btn" type="button" id="cpix">Copiar código Pix</button></div></div>
+    <p class="ms" id="pixaviso"></p>
+    </div>
+    <div id="boxcar" hidden><p class="ms" style="margin:16px 0 10px">Escolha as parcelas. No cartão há acréscimo da taxa da operadora; no Pix você paga só o valor do pedido.</p><div class="fretes" id="parcs"></div><p class="ms" style="margin:12px 0">Depois você vai para a página segura de pagamento para digitar os dados do cartão.</p><button class="btn" type="button" id="pcar">Pagar com cartão</button><p class="ms" id="caraviso" style="margin-top:10px"></p></div>
+    <h3 style="margin-top:22px">Depois de pagar</h3>
+    <p class="ms">Envie o comprovante com o número do pedido. Seu kit entra na produção assim que o pagamento for confirmado.</p>
+    <div class="acoes2"><a class="btn" id="wa" target="_blank" rel="noopener">Enviar comprovante</a><button class="btn ghost" type="button" id="volta">Voltar para a entrega</button></div>
+   </div>
+  </form>
+  <div class="resumo"><h3>Resumo do pedido</h3><div id="ritens"></div><div class="l"><span>Subtotal</span><span id="rsub"></span></div><div class="l"><span>Frete</span><span id="rfre">calcule pelo CEP</span></div><div class="l t"><span>Total</span><span id="rtot"></span></div><p class="ms" id="rnum"></p></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const P=[
+ {id:"c01",nome:"Coleção 01 · Anamnese",desc:"10 cartões + cartão de instruções + figurinha",cor:"#F2B8C6",preco:39.9,tag:"Pré-venda"},
+ {id:"c02",nome:"Coleção 02 · Exame físico",desc:"10 cartões + cartão de instruções + figurinha",cor:"#9ED9D0",preco:39.9,tag:"Pré-venda"},
+ {id:"trio",nome:"Kit Básico · 01 + 02 + 03",desc:"As três primeiras coleções em uma caixa",cor:"#C7A2D6",preco:99.9,de:119.7,tag:"Mais vantajoso",trio:1},
+ {id:"c03",nome:"Coleção 03 · Semiologia",desc:"Avise-me quando abrir a pré-venda",cor:"#EEEDC2",preco:39.9,tag:"Em breve",breve:1},
+ {id:"rev",nome:"Cards de revisão",desc:"Coleções maiores para estudar para provas e concursos",cor:"#C7A2D6",tag:"Em breve",breve:1,trio:1},
+ {id:"jogo",nome:"Cards de jogo",desc:"Para jogar com as amigas no estágio ou na faculdade",cor:"#F2B8C6",tag:"Em breve",breve:1,trio:1},
+ {id:"capa",nome:"Capa de celular com flashcard",desc:"Capa transparente com cartão trocável por setor de estágio",cor:"#9ED9D0",tag:"Em breve",breve:1}
+];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const card=(c,n)=>`<g filter="url(#ps)"><rect x="${30+n}" y="${20+n}" width="120" height="164" rx="14" fill="#fffdf7"/><path d="M${30+n} ${34+n}a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v12H${30+n}Z" fill="${c}"/><rect x="${44+n}" y="${86+n}" width="70" height="6" rx="3" fill="#e6e0e9"/><rect x="${44+n}" y="${98+n}" width="52" height="6" rx="3" fill="#e6e0e9"/><text x="${44+n}" y="${72+n}" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">NurseCard</text></g>`;
+const img=p=>`<svg viewBox="0 0 200 220"><defs><filter id="ps" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3B2546" flood-opacity=".25"/></filter></defs><ellipse cx="100" cy="206" rx="70" ry="7" fill="#3B2546" opacity=".12"/>${p.trio?`<g transform="rotate(-10 90 110)">${card("#F2B8C6",-14)}</g><g transform="rotate(6 110 110)">${card("#9ED9D0",8)}</g>${card("#EEEDC2",0)}`:`<g transform="rotate(-6 100 110)">${card(p.cor,6)}</g>${card(p.cor,0)}`}</svg>`;
+document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto">${img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3>${p.nome}</h3><small>${p.desc}</small>${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
+
+document.getElementById("fx").innerHTML=Array(2).fill(["Chega de esquecer","Memória que cabe no bolso","Estudar também é cuidar","Feito para o plantão","Envio para todo o Brasil"].map(t=>`<span>${t}</span><i>●</i>`).join("")).join("");
+
+document.getElementById("passos").innerHTML=[
+ ["Você garante o seu","Monte a sacola, calcule o frete e pague aqui no site, por Pix ou cartão em até 4x."],
+ ["A gente produz","Impressão e montagem caprichada em até 10 dias úteis depois do fechamento do lote."],
+ ["Chega na sua casa","Envio pelos Correios com código de rastreio. O frete é calculado pelo seu CEP."]
+].map((s,i)=>`<div class="passo"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+
+document.getElementById("nv").innerHTML=[
+ [1,"Fácil","Conceitos básicos, para começar.","02/10"],
+ [2,"Intermediário","Detalhes e relações entre conteúdos.","06/10"],
+ [3,"Difícil","Raciocínio clínico e exceções.","09/10"]
+].map(n=>`<article><div class="mini"><header><span>C02 · EXAME FÍSICO</span><span class="est">${"★".repeat(n[0])}<span style="opacity:.3">${"★".repeat(3-n[0])}</span></span><span>${n[3]}</span></header><div><b>Título do conceito</b><i></i><i></i></div></div><h3><span class="est">${"★".repeat(n[0])}</span> ${n[1]}</h3><p style="color:var(--sub);margin-top:6px">${n[2]}</p></article>`).join("");
+
+document.getElementById("faq").innerHTML=[
+ ["Quanto tempo demora para chegar?","Na pré-venda, a produção leva até 10 dias úteis depois do fechamento do lote. Depois disso, vale o prazo dos Correios mostrado na hora da compra."],
+ ["Vocês enviam para todo o Brasil?","Sim. Sim. Use o “Calcule seu frete” na vitrine ou veja as opções na hora da compra. O frete é pago por você."],
+ ["Quais formas de pagamento?","Pix, direto aqui no site, com o valor já preenchido, ou cartão de crédito em até 4x. No cartão há acréscimo da taxa da operadora, mostrado antes de você pagar."],
+ ["Os cartões servem para quem já é formada?","Sim. As coleções servem para estudantes e para enfermeiras e enfermeiros que querem uma consulta rápida no dia a dia."],
+ ["O conteúdo substitui o protocolo do hospital?","Não. É material de estudo e de consulta rápida. Siga sempre os protocolos da instituição e a orientação da supervisão."],
+ ["Existe versão digital?","Não. Todos os produtos NurseCard são físicos: cartões de bolso, cards de revisão, cards de jogo para jogar com a turma, capa de celular e outros que estão chegando."]
+].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+const $=i=>document.getElementById(i);
+let S={c:{}};
+const save=()=>window.claude?.hot?.snapshot(()=>S);
+const toast=t=>{$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("on"),2200)};
+const draw=()=>{
+ const ids=Object.keys(S.c).filter(k=>S.c[k]>0);
+ const n=ids.reduce((a,k)=>a+S.c[k],0),tot=ids.reduce((a,k)=>a+S.c[k]*P.find(p=>p.id==k).preco,0);
+ $("cont").textContent=n;$("sub").textContent=brl(tot);$("fim").disabled=!n;
+ $("itens").innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k);return `<div class="item"><div class="mi">${img(p)}</div><div><b>${p.nome}</b><small>${brl(p.preco)}</small><div class="qtd"><button data-q="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${S.c[k]}</span><button data-q="${k}" data-d="1" aria-label="Aumentar">+</button></div></div><strong>${brl(p.preco*S.c[k])}</strong></div>`}).join(""):`<p class="vazio">Sua sacola está vazia.<br>Que tal começar pela Coleção 01?</p>`;
+};
+const abre=v=>{$("cart").classList.toggle("on",v);$("veu").classList.toggle("on",v)};
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]"),q=e.target.closest("[data-q]"),av=e.target.closest("[data-av]");
+ if(a){S.c[a.dataset.add]=(S.c[a.dataset.add]||0)+1;draw();save();abre(true)}
+ if(q){S.c[q.dataset.q]=Math.max(0,(S.c[q.dataset.q]||0)+ +q.dataset.d);draw();save()}
+ if(av)toast("Combinado! Você será avisada no Instagram.");
+});
+$("abrir").onclick=()=>abre(true);$("fechar").onclick=()=>abre(false);$("veu").onclick=()=>abre(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){abre(false);if(!$("co").hidden)fecha()}});
+/* ===== CONFIGURAÇÃO DA LOJA: preencha aqui ===== */
+const LOJA={
+ pix:"",          /* chave Pix: CPF, CNPJ, e-mail, celular (+55...) ou chave aleatória */
+ titular:"",      /* nome do titular da conta, sem acentos, até 25 letras */
+ cidade:"",       /* cidade do titular, sem acentos, até 15 letras */
+ whats:"",        /* WhatsApp com DDI e DDD, só números. Ex.: 5511999999999 */
+ infinitepay:"nursecard",  /* sua InfiniteTag, sem o $. Ativa o cartão em até 4x */
+ parcelas:4,
+ taxas:[4.20,6.09,7.01,7.91] /* % InfinitePay no link (12/2026): 1x, 2x, 3x, 4x. Repassadas à cliente */,
+ email:"nursecard16@gmail.com"
+};
+/* Frete estimado por região (1º dígito do CEP). [Mini Envios, PAC, prazo Mini, prazo PAC]. Valores de exemplo: ajuste pela tabela dos Correios a partir da sua cidade. */
+const FRETE={0:[10.5,16.9,"3 a 6"],1:[10.5,16.9,"3 a 6"],2:[12.9,19.9,"4 a 8"],3:[12.9,19.9,"4 a 8"],4:[15.9,24.9,"6 a 10"],5:[15.9,24.9,"6 a 10"],6:[17.9,28.9,"7 a 12"],7:[14.9,22.9,"5 a 9"],8:[12.9,19.9,"4 a 8"],9:[13.9,21.9,"5 a 9"]};
+const itensN=()=>Object.values(S.c).reduce((a,b)=>a+b,0)||1;
+const opcoes=cep=>{const d=cep.replace(/\D/g,"");if(d.length!=8)return null;const f=FRETE[d[0]],extra=(itensN()-1)*2,o=[];if(itensN()<=2)o.push({id:"mini",nome:"Correios Mini Envios",v:f[0]+extra,p:f[2]});o.push({id:"pac",nome:"Correios PAC",v:f[1]+extra,p:f[2]});return o};
+const optHTML=(o,nm,sel)=>o?o.map((x,i)=>`<label class="fr"><input type="radio" name="${nm}" value="${x.id}" ${(sel?sel==x.id:i==0)?"checked":""}><span>${x.nome}<small>${x.p} dias úteis após o envio</small></span><b>${brl(x.v)}</b></label>`).join("")+`<p class="ms" style="font-size:13px">Valores estimados.</p>`:`<p class="ms">CEP inválido. Confira os 8 números.</p>`;
+const mask=e=>{let d=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=d.length>5?d.slice(0,5)+"-"+d.slice(5):d};
+$("cc").oninput=mask;$("fc").addEventListener("input",mask);
+$("calc").onsubmit=e=>{e.preventDefault();$("ccres").innerHTML=optHTML(opcoes($("cc").value),"cc")};
+const F=["fc","fn","fe","ft","fr","fnum","fcp","fb","fci","fuf"];
+const subtotal=()=>Object.keys(S.c).reduce((a,k)=>a+S.c[k]*P.find(p=>p.id==k).preco,0);
+const freteSel=()=>{const o=opcoes($("fc").value);if(!o)return null;return o.find(x=>x.id==S.fr)||o[0]};
+const resumo=()=>{const ids=Object.keys(S.c).filter(k=>S.c[k]>0),fr=freteSel(),sb=subtotal();
+ $("ritens").innerHTML=ids.map(k=>{const p=P.find(x=>x.id==k);return `<div class="ri"><span>${S.c[k]}× ${p.nome}</span><span>${brl(p.preco*S.c[k])}</span></div>`}).join("");
+ $("rsub").textContent=brl(sb);$("rfre").textContent=fr?brl(fr.v):"calcule pelo CEP";$("rtot").textContent=brl(sb+(fr?fr.v:0));
+ $("rnum").textContent=S.num?"Pedido "+S.num:"";};
+const desenhaFrete=()=>{$("fretes").innerHTML=$("fc").value.replace(/\D/g,"").length==8?optHTML(opcoes($("fc").value),"fr",S.fr):`<p class="ms">Digite o CEP para ver as opções de frete.</p>`};
+$("fc").addEventListener("input",()=>{desenhaFrete();resumo()});
+document.addEventListener("change",e=>{if(e.target.name=="fr"){S.fr=e.target.value;save();resumo()}});
+$("ped").addEventListener("input",()=>{S.f={};F.forEach(i=>S.f[i]=$(i).value);save()});
+const passo=n=>{$("passo1").hidden=n!=1;$("passo2").hidden=n!=2;$("e1").classList.toggle("on",n==1);$("e2").classList.toggle("on",n==2);S.passo=n;save();$("co").scrollTo(0,0)};
+$("fim").onclick=()=>{abre(false);$("co").hidden=false;document.body.style.overflow="hidden";desenhaFrete();resumo();passo(S.passo||1)};
+const fecha=()=>{$("co").hidden=true;document.body.style.overflow=""};
+$("ok").onclick=fecha;$("cosair").onclick=fecha;
+/* Pix copia e cola (padrão BR Code do Banco Central) */
+const tlv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
+const crc=t=>{let c=0xFFFF;for(const ch of t){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")};
+const semAc=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const brcode=(valor,txid)=>{const p=tlv("00","01")+tlv("26",tlv("00","br.gov.bcb.pix")+tlv("01",LOJA.pix))+tlv("52","0000")+tlv("53","986")+tlv("54",valor.toFixed(2))+tlv("58","BR")+tlv("59",semAc(LOJA.titular).slice(0,25))+tlv("60",semAc(LOJA.cidade).slice(0,15))+tlv("62",tlv("05",txid))+"6304";return p+crc(p)};
+const pedidoTxt=()=>{const fr=freteSel(),ids=Object.keys(S.c).filter(k=>S.c[k]>0);return `Pedido ${S.num} NurseCard\n${ids.map(k=>{const p=P.find(x=>x.id==k);return `• ${S.c[k]}x ${p.nome} (${brl(p.preco*S.c[k])})`}).join("\n")}\nFrete: ${fr.nome} ${brl(fr.v)}\nTotal: ${brl(subtotal()+fr.v)}\n\n${$("fn").value}\n${$("fe").value} · ${$("ft").value}\n${$("fr").value}, ${$("fnum").value} ${$("fcp").value}\n${$("fb").value} · ${$("fci").value}/${$("fuf").value.toUpperCase()} · CEP ${$("fc").value}\n\nSegue o comprovante do Pix.`};
+const pagamento=()=>{const fr=freteSel(),tot=subtotal()+fr.v;$("mpix").textContent=brl(tot);const c1=comTaxa(tot,1);$("mcar").textContent=brl(c1);$("parc").textContent=`até ${LOJA.parcelas}x, com acréscimo da taxa`;desenhaParc(tot);
+ if(!S.num){S.num="NC"+Date.now().toString(36).slice(-6).toUpperCase()}
+ resumo();$("qr").innerHTML="";
+ if(LOJA.pix&&LOJA.titular&&LOJA.cidade){const c=brcode(tot,S.num);$("pixtxt").value=c;$("pixaviso").textContent="Recebedor: "+LOJA.titular;if(window.QRCode)new QRCode($("qr"),{text:c,width:360,height:360,colorDark:"#3B2546",colorLight:"#ffffff"})}
+ else{$("pixtxt").value="";$("qr").textContent="O QR Code aparece aqui quando a chave Pix da loja for cadastrada.";$("pixaviso").textContent="Prévia: a chave Pix da loja ainda não foi cadastrada."}
+ const t=pedidoTxt();$("wa").href=LOJA.whats?`https://wa.me/${LOJA.whats}?text=${encodeURIComponent(t)}`:`mailto:${LOJA.email}?subject=${encodeURIComponent("Pedido "+S.num)}&body=${encodeURIComponent(t)}`;
+ $("wa").textContent=LOJA.whats?"Enviar comprovante no WhatsApp":"Enviar comprovante por e-mail";
+ passo(2);metodo()};
+$("ped").onsubmit=e=>{e.preventDefault();if(!freteSel()){toast("Confira o CEP para calcular o frete");$("fc").focus();return}pagamento()};
+$("volta").onclick=()=>passo(1);
+const comTaxa=(v,n)=>Math.ceil(v/(1-LOJA.taxas[n-1]/100)*100)/100;
+const desenhaParc=tot=>{S.pc=S.pc||1;$("parcs").innerHTML=LOJA.taxas.slice(0,LOJA.parcelas).map((_,i)=>{const n=i+1,t=comTaxa(tot,n);return `<label class="fr"><input type="radio" name="pc" value="${n}" ${S.pc==n?"checked":""}><span>${n}x de ${brl(t/n)}<small>Total no cartão ${brl(t)} · acréscimo de ${brl(t-tot)}</small></span></label>`}).join("")};
+document.addEventListener("change",e=>{if(e.target.name=="pc"){S.pc=+e.target.value;save()}});
+const metodo=()=>{const c=document.querySelector('[name=mp]:checked')?.value=="cartao";$("boxpix").hidden=c;$("boxcar").hidden=!c;S.mp=c?"cartao":"pix";save()};
+document.addEventListener("change",e=>{if(e.target.name=="mp")metodo()});
+$("pcar").onclick=async()=>{const fr=freteSel();if(!LOJA.infinitepay){$("caraviso").textContent="Prévia: o pagamento com cartão é ativado quando a conta da loja for conectada.";return}
+ const ids=Object.keys(S.c).filter(k=>S.c[k]>0),items=ids.map(k=>{const p=P.find(x=>x.id==k);return{description:p.nome,price:Math.round(p.preco*100),quantity:S.c[k]}});items.push({description:"Frete "+fr.nome,price:Math.round(fr.v*100),quantity:1});const base=subtotal()+fr.v,n=S.pc||1,tx=Math.round((comTaxa(base,n)-base)*100);if(tx>0)items.push({description:`Taxa do cartão (${n}x)`,price:tx,quantity:1});
+ $("pcar").disabled=true;$("caraviso").textContent="Abrindo o pagamento…";
+ try{const r=await fetch("https://api.checkout.infinitepay.io/links",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({handle:LOJA.infinitepay,items,order_nsu:S.num,redirect_url:location.href.split("#")[0]+"#obrigada",customer:{name:$("fn").value,email:$("fe").value,phone_number:"+55"+$("ft").value.replace(/\D/g,"")}})});const j=await r.json();const acha=o=>{if(typeof o=="string")return /^https:\/\//.test(o)&&/infinitepay|checkout/.test(o)?o:null;if(o&&typeof o=="object")for(const v of Object.values(o)){const x=acha(v);if(x)return x}return null};const u=j.url||j.link||j.checkout_url||acha(j);if(!u)throw 0;location.href=u}
+ catch{$("caraviso").textContent="Não foi possível abrir o pagamento agora. Tente o Pix ou fale com a gente: "+LOJA.email}finally{$("pcar").disabled=false}};
+$("cpix").onclick=async()=>{if(!$("pixtxt").value)return toast("Chave Pix ainda não cadastrada");try{await navigator.clipboard.writeText($("pixtxt").value);toast("Código Pix copiado")}catch{$("pixtxt").select();toast("Selecione e copie o código")}};
+const start=d=>{if(d&&d.c)S=d;if(S.mp=="cartao")document.querySelector('[name=mp][value=cartao]').checked=true;if(S.f)F.forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i]});draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
