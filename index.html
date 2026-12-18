@@ -70,6 +70,7 @@ section{padding:84px 0}
 .prod:hover{transform:translateY(-4px)}
 .foto{aspect-ratio:5/4;display:grid;place-items:center;position:relative;background:var(--nevoa)}
 .foto svg{width:78%;height:78%;overflow:visible}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;top:14px;left:14px;background:var(--ameixa);color:var(--mant);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
 .tag.breve{background:#fff;color:var(--ameixa)}
 .info{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -273,7 +274,7 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
   <div class="wrap">
     <div class="cab">
       <h2>Nossos produtos</h2>
-      <p>Começamos pelos cartões de bolso para o crachá. Cada coleção traz 10 cartões, do básico ao avançado, com cartão de instruções e figurinha de brinde.</p>
+      <p>Começamos pelos cartões de bolso para o crachá. Cada coleção traz 10 assuntos, do básico ao avançado, com cartão de instruções e figurinha de brinde.</p>
     </div>
     <div class="grade" id="grade"></div>
     <form class="calc" id="calc"><div><h3>Calcule seu frete</h3><p class="ms">Enviamos pelos Correios para todo o Brasil.</p></div><input id="cc" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="Seu CEP"><button class="btn" type="submit">Calcular</button><div id="ccres" class="fretes"></div></form>
@@ -305,7 +306,7 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
 <section class="uso">
   <div class="wrap">
     <div class="bloco a"><span class="big">1 mão</span><h3>Do tamanho do crachá</h3><p>Fica preso no cordão ou no bolso do jaleco. Você consulta com uma mão só.</p></div>
-    <div class="bloco b"><span class="big">10</span><h3>Cartões por coleção</h3><p>Frente e verso com conteúdo: o conceito explicado e depois destrinchado. Nada de pergunta e resposta.</p></div>
+    <div class="bloco b"><span class="big">10</span><h3>Assuntos por coleção</h3><p>Frente e verso com conteúdo: o conceito explicado e depois destrinchado. Nada de pergunta e resposta.</p></div>
     <div class="bloco c"><span class="big">3</span><h3>Níveis de conteúdo</h3><p>Do básico ao avançado, marcado com estrelas no topo de cada cartão.</p></div>
   </div>
 </section>
@@ -402,7 +403,7 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
 <script>
 {
 const P=[
- {id:"c04",nome:"Coleção 04 · Sinais vitais",desc:"10 cartões frente e verso + cartão de instruções + figurinha",cor:"#9ED9D0",preco:39.9,tag:"Novo"},
+ {id:"c04",nome:"Coleção 04 · Sinais vitais",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#9ED9D0",preco:39.9,tag:"Novo",foto:"img/c04.jpg"},
  {id:"c01",nome:"Coleção 01 · Anamnese",desc:"10 cartões + cartão de instruções + figurinha",cor:"#F2B8C6",preco:39.9,tag:"Pré-venda"},
  {id:"c02",nome:"Coleção 02 · Exame físico",desc:"10 cartões + cartão de instruções + figurinha",cor:"#9ED9D0",preco:39.9,tag:"Pré-venda"},
  {id:"trio",nome:"Kit Básico · 01 + 02 + 03",desc:"As três primeiras coleções em uma caixa",cor:"#C7A2D6",preco:99.9,de:119.7,tag:"Mais vantajoso",trio:1},
@@ -414,7 +415,7 @@ const P=[
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const card=(c,n)=>`<g filter="url(#ps)"><rect x="${30+n}" y="${20+n}" width="120" height="164" rx="14" fill="#fffdf7"/><path d="M${30+n} ${34+n}a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v12H${30+n}Z" fill="${c}"/><rect x="${44+n}" y="${86+n}" width="70" height="6" rx="3" fill="#e6e0e9"/><rect x="${44+n}" y="${98+n}" width="52" height="6" rx="3" fill="#e6e0e9"/><text x="${44+n}" y="${72+n}" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">NurseCard</text></g>`;
 const img=p=>`<svg viewBox="0 0 200 220"><defs><filter id="ps" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3B2546" flood-opacity=".25"/></filter></defs><ellipse cx="100" cy="206" rx="70" ry="7" fill="#3B2546" opacity=".12"/>${p.trio?`<g transform="rotate(-10 90 110)">${card("#F2B8C6",-14)}</g><g transform="rotate(6 110 110)">${card("#9ED9D0",8)}</g>${card("#EEEDC2",0)}`:`<g transform="rotate(-6 100 110)">${card(p.cor,6)}</g>${card(p.cor,0)}`}</svg>`;
-document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto">${img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3>${p.nome}</h3><small>${p.desc}</small>${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
+document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto">${p.foto?`<img src="${p.foto}" alt="${p.nome} no crachá" loading="lazy">`:img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3>${p.nome}</h3><small>${p.desc}</small>${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
 
 document.getElementById("fx").innerHTML=Array(2).fill(["Chega de esquecer","Memória que cabe no bolso","Estudar também é cuidar","Feito para o plantão","Envio para todo o Brasil"].map(t=>`<span>${t}</span><i>●</i>`).join("")).join("");
 
@@ -447,7 +448,7 @@ const draw=()=>{
  const ids=Object.keys(S.c).filter(k=>S.c[k]>0);
  const n=ids.reduce((a,k)=>a+S.c[k],0),tot=ids.reduce((a,k)=>a+S.c[k]*P.find(p=>p.id==k).preco,0);
  $("cont").textContent=n;$("sub").textContent=brl(tot);$("fim").disabled=!n;
- $("itens").innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k);return `<div class="item"><div class="mi">${img(p)}</div><div><b>${p.nome}</b><small>${brl(p.preco)}</small><div class="qtd"><button data-q="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${S.c[k]}</span><button data-q="${k}" data-d="1" aria-label="Aumentar">+</button></div></div><strong>${brl(p.preco*S.c[k])}</strong></div>`}).join(""):`<p class="vazio">Sua sacola está vazia.<br>Que tal começar pela Coleção 01?</p>`;
+ $("itens").innerHTML=ids.length?ids.map(k=>{const p=P.find(x=>x.id==k);return `<div class="item"><div class="mi">${p.foto?`<img src="${p.foto}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">`:img(p)}</div><div><b>${p.nome}</b><small>${brl(p.preco)}</small><div class="qtd"><button data-q="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${S.c[k]}</span><button data-q="${k}" data-d="1" aria-label="Aumentar">+</button></div></div><strong>${brl(p.preco*S.c[k])}</strong></div>`}).join(""):`<p class="vazio">Sua sacola está vazia.<br>Que tal começar pela Coleção 01?</p>`;
 };
 const abre=v=>{$("cart").classList.toggle("on",v);$("veu").classList.toggle("on",v)};
 document.addEventListener("click",e=>{
