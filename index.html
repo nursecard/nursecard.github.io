@@ -469,6 +469,7 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("[data-add]"),q=e.target.closest("[data-q]"),av=e.target.closest("[data-av]");
  if(a){let k=a.dataset.add;const mi=$("mod-"+k);if(mi){const m=mi.value.trim().replace(/[|<>]/g,"");if(!m){toast("Informe o modelo do seu celular");mi.focus();return}k+="|"+m}S.c[k]=(S.c[k]||0)+1;draw();save();abre(true)}
  if(q){S.c[q.dataset.q]=Math.max(0,(S.c[q.dataset.q]||0)+ +q.dataset.d);draw();save()}
+ if(av&&LOJA.whats){const p=P.find(x=>x.id==av.dataset.av),nm=p.nome+(p.rev?" ("+ESP[S.esp||0][0]+")":"");location.href=`https://wa.me/${LOJA.whats}?text=${encodeURIComponent(`Olá! Quero ser avisada quando ${nm} estiver disponível.`)}`;return}
  if(av)toast(av.dataset.av=="rev"?`Combinado! Avisaremos quando sair ${ESP[S.esp||0][0]}.`:"Combinado! Você será avisada no Instagram.");
  const ch=e.target.closest("[data-esp]");if(ch){S.esp=+ch.dataset.esp;document.querySelectorAll("[data-esp]").forEach(b=>{const on=b==ch;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});$("fotorev").innerHTML=caixa(...ESP[S.esp]);save()}
 });
