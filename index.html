@@ -70,6 +70,10 @@ section{padding:84px 0}
 .prod:hover{transform:translateY(-4px)}
 .foto{aspect-ratio:5/4;display:grid;place-items:center;position:relative;background:var(--nevoa)}
 .foto svg{width:78%;height:78%;overflow:visible}
+.esp{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #e2d6e8;background:#fff;color:var(--ameixa);font-size:14px;font-weight:500}
+.chip i{width:12px;height:12px;border-radius:50%}
+.chip.on{border-color:var(--ameixa);background:var(--nevoa)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;top:14px;left:14px;background:var(--ameixa);color:var(--mant);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
 .tag.breve{background:#fff;color:var(--ameixa)}
@@ -408,14 +412,27 @@ const P=[
  {id:"c02",nome:"Coleção 02 · Exame físico",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#F5C8A8",preco:39.9,tag:"Pré-venda",foto:"img/c02.jpg"},
  {id:"c03",nome:"Coleção 03 · Semiologia",desc:"10 assuntos em 5 cartões frente e verso + cartão de instruções + figurinha",cor:"#EEEDC2",preco:39.9,tag:"Pré-venda",foto:"img/c03.jpg"},
  {id:"trio",nome:"Kit Básico · 01 + 02 + 03",desc:"As três primeiras coleções: 30 assuntos em 15 cartões frente e verso",cor:"#C7A2D6",preco:99.9,de:119.7,tag:"Mais vantajoso",trio:1,foto:"img/kit.jpg"},
- {id:"rev",nome:"Cards de revisão",desc:"Coleções maiores para estudar para provas e concursos",cor:"#C7A2D6",tag:"Em breve",breve:1,trio:1},
+ {id:"rev",nome:"Caixa de revisão",desc:"Flashcards horizontais em caixa, por especialidade. Escolha a sua:",cor:"#C7A2D6",tag:"Em breve",breve:1,rev:1},
  {id:"jogo",nome:"Cards de jogo",desc:"Para jogar com as amigas no estágio ou na faculdade",cor:"#F2B8C6",tag:"Em breve",breve:1,trio:1},
  {id:"capa",nome:"Capa de celular com flashcard",desc:"Capa transparente com cartão trocável por setor de estágio",cor:"#9ED9D0",tag:"Em breve",breve:1}
 ];
+const ESP=[["Emergência","#F3A3A8"],["Terapia intensiva","#A9C8EE"],["Saúde da mulher","#F2B8D9"],["Saúde da criança","#F7D98B"]];
+const caixa=(nome,c)=>`<svg viewBox="0 0 500 400" role="img" aria-label="Caixa de revisão ${nome}"><defs><filter id="cs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3B2546" flood-opacity=".28"/></filter><linearGradient id="cx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfaedc"/><stop offset="1" stop-color="#b48cc6"/></linearGradient><linearGradient id="cl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d7bce2"/><stop offset="1" stop-color="#bf98cf"/></linearGradient><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#efe9df"/></linearGradient></defs>
+<ellipse cx="250" cy="352" rx="210" ry="18" fill="#3B2546" opacity=".14"/>
+<g transform="rotate(-8 380 200)" filter="url(#cs)"><rect x="300" y="70" width="170" height="230" rx="10" fill="url(#cl)"/><rect x="300" y="70" width="170" height="230" rx="10" fill="none" stroke="#fff" stroke-opacity=".4"/><text x="385" y="175" text-anchor="middle" font-family="Jost" font-weight="600" font-size="26" fill="#EEEDC2">NurseCard</text><text x="385" y="200" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="15" fill="#3B2546">revisão</text></g>
+<g filter="url(#cs)"><path d="M70 150 L330 150 L330 318 L70 318 Z" fill="#9f78b2"/>
+${[0,1,2,3,4].map(i=>`<g transform="translate(${4+i*3} ${-i*7})"><rect x="78" y="${120+i*0}" width="244" height="150" rx="8" fill="url(#pp)" stroke="#e2dbe6"/><rect x="78" y="120" width="244" height="20" rx="8" fill="${c}"/><rect x="78" y="132" width="244" height="8" fill="${c}"/></g>`).join("")}
+<path d="M62 200 L338 200 L338 330 Q338 336 332 336 L68 336 Q62 336 62 330 Z" fill="url(#cx)"/>
+<rect x="62" y="200" width="276" height="10" fill="#3B2546" opacity=".08"/>
+<rect x="62" y="244" width="276" height="32" fill="${c}"/>
+<text x="200" y="234" text-anchor="middle" font-family="Jost" font-weight="600" font-size="24" fill="#EEEDC2">NurseCard</text>
+<text x="200" y="266" text-anchor="middle" font-family="Jost" font-weight="600" font-size="16" fill="#3B2546">${nome}</text>
+<text x="270" y="312" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="15" fill="#3B2546">flashcards de revisão</text></g>
+<g transform="translate(-14 56) scale(.84) rotate(-7 170 330)" filter="url(#cs)"><rect x="30" y="268" width="210" height="122" rx="10" fill="url(#pp)"/><rect x="30" y="268" width="210" height="24" rx="10" fill="${c}"/><rect x="30" y="282" width="210" height="10" fill="${c}"/><text x="42" y="285" font-family="Jost" font-weight="700" font-size="10" fill="#3B2546">${nome.toUpperCase()}</text><text x="42" y="316" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">Título do tema</text><rect x="42" y="328" width="110" height="6" rx="3" fill="#e6e0e9"/><rect x="42" y="341" width="88" height="6" rx="3" fill="#e6e0e9"/><rect x="42" y="354" width="100" height="6" rx="3" fill="#e6e0e9"/><circle cx="205" cy="338" r="20" fill="${c}" opacity=".45"/><text x="42" y="379" font-family="Jost" font-weight="600" font-size="10" fill="#3B2546">NurseCard</text></g></svg>`;
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const card=(c,n)=>`<g filter="url(#ps)"><rect x="${30+n}" y="${20+n}" width="120" height="164" rx="14" fill="#fffdf7"/><path d="M${30+n} ${34+n}a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v12H${30+n}Z" fill="${c}"/><rect x="${44+n}" y="${86+n}" width="70" height="6" rx="3" fill="#e6e0e9"/><rect x="${44+n}" y="${98+n}" width="52" height="6" rx="3" fill="#e6e0e9"/><text x="${44+n}" y="${72+n}" font-family="Jost" font-weight="600" font-size="15" fill="#3B2546">NurseCard</text></g>`;
 const img=p=>`<svg viewBox="0 0 200 220"><defs><filter id="ps" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3B2546" flood-opacity=".25"/></filter></defs><ellipse cx="100" cy="206" rx="70" ry="7" fill="#3B2546" opacity=".12"/>${p.trio?`<g transform="rotate(-10 90 110)">${card("#F2B8C6",-14)}</g><g transform="rotate(6 110 110)">${card("#9ED9D0",8)}</g>${card("#EEEDC2",0)}`:`<g transform="rotate(-6 100 110)">${card(p.cor,6)}</g>${card(p.cor,0)}`}</svg>`;
-document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto">${p.foto?`<img src="${p.foto}" alt="${p.nome} no crachá" loading="lazy">`:img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3>${p.nome}</h3><small>${p.desc}</small>${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
+document.getElementById("grade").innerHTML=P.map(p=>`<article class="prod"><div class="foto"${p.rev?' id="fotorev"':""}>${p.rev?caixa(...ESP[0]):p.foto?`<img src="${p.foto}" alt="${p.nome} no crachá" loading="lazy">`:img(p)}<span class="tag${p.breve?" breve":""}">${p.tag}</span></div><div class="info"><h3>${p.nome}</h3><small>${p.desc}</small>${p.rev?`<div class="esp" role="radiogroup" aria-label="Especialidade">${ESP.map((e,i)=>`<button type="button" class="chip${i?"":" on"}" data-esp="${i}" role="radio" aria-checked="${!i}"><i style="background:${e[1]}"></i>${e[0]}</button>`).join("")}</div>`:""}${p.preco?`<div class="preco"><strong>${brl(p.preco)}</strong>`:`<div class="preco">`}${p.de?`<span><s>${brl(p.de)}</s></span>`:""}</div>${p.breve?`<button class="btn ghost" data-av="${p.id}">Quero ser avisada</button>`:`<button class="btn" data-add="${p.id}">Adicionar à sacola</button>`}</div></article>`).join("");
 
 document.getElementById("fx").innerHTML=Array(2).fill(["Chega de esquecer","Memória que cabe no bolso","Estudar também é cuidar","Feito para o plantão","Envio para todo o Brasil"].map(t=>`<span>${t}</span><i>●</i>`).join("")).join("");
 
@@ -455,7 +472,8 @@ document.addEventListener("click",e=>{
  const a=e.target.closest("[data-add]"),q=e.target.closest("[data-q]"),av=e.target.closest("[data-av]");
  if(a){S.c[a.dataset.add]=(S.c[a.dataset.add]||0)+1;draw();save();abre(true)}
  if(q){S.c[q.dataset.q]=Math.max(0,(S.c[q.dataset.q]||0)+ +q.dataset.d);draw();save()}
- if(av)toast("Combinado! Você será avisada no Instagram.");
+ if(av)toast(av.dataset.av=="rev"?`Combinado! Avisaremos quando sair ${ESP[S.esp||0][0]}.`:"Combinado! Você será avisada no Instagram.");
+ const ch=e.target.closest("[data-esp]");if(ch){S.esp=+ch.dataset.esp;document.querySelectorAll("[data-esp]").forEach(b=>{const on=b==ch;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});$("fotorev").innerHTML=caixa(...ESP[S.esp]);save()}
 });
 $("abrir").onclick=()=>abre(true);$("fechar").onclick=()=>abre(false);$("veu").onclick=()=>abre(false);
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){abre(false);if(!$("co").hidden)fecha()}});
