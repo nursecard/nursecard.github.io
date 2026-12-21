@@ -224,6 +224,7 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
 @media(max-width:640px){.calc{grid-template-columns:minmax(0,1fr) auto}.calc>div:first-child{grid-column:1/-1}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ameixa);color:#fff;padding:12px 20px;border-radius:999px;z-index:60;transition:transform .3s;font-weight:500}
 .toast.on{transform:translate(-50%,0)}
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:39;display:flex;align-items:center;gap:8px;background:var(--ameixa);color:var(--off);padding:12px 18px 12px 14px;border-radius:999px;font:500 15px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(59,37,70,.25)}.wafloat svg{width:22px;height:22px;color:var(--lilas)}.wafloat:hover{background:#4c3259}@media(max-width:600px){.wafloat span{display:none}.wafloat{padding:14px}}
 </style>
 </head>
 <body>
@@ -328,12 +329,13 @@ textarea{width:100%;font:13px/1.4 monospace;border-radius:14px;border:1px solid 
   </div>
 </section>
 </main>
+<a class="wafloat" href="https://wa.me/5571981789491?text=Oi%2C%20NurseCard!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20cart%C3%B5es." target="_blank" rel="noopener" aria-label="Fale com a NurseCard no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3Z"/></svg><span>Fale com a gente</span></a>
 
 <footer>
   <div class="wrap">
     <div><a class="logo" href="#inicio"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" rx="240" fill="#EEEDC2"/><rect x="310" y="228" width="460" height="624" rx="98" fill="#C7A2D6"/><circle cx="540" cy="368" r="57" fill="#EEEDC2"/><path d="M445 528 593 666V538h41v217L486 617v128h-41Z" fill="#EEEDC2"/></svg>NurseCard</a><p style="margin-top:12px">Memória que cabe no bolso.</p></div>
     <div><h4>Loja</h4><ul><li><a href="#colecoes">Coleções</a></li><li><a href="#referencias">Nossas referências</a></li><li><a href="#como">Pré-venda e prazos</a></li><li><a href="#duvidas">Trocas e envio</a></li></ul></div>
-    <div><h4>Contato</h4><ul><li>Instagram @usenursecard</li><li>nursecard16@gmail.com</li><li>WhatsApp em breve</li></ul></div>
+    <div><h4>Contato</h4><ul><li>Instagram @usenursecard</li><li>nursecard16@gmail.com</li><li><a href="https://wa.me/5571981789491?text=Oi%2C%20NurseCard!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20cart%C3%B5es." target="_blank" rel="noopener">WhatsApp (71) 98178-9491</a></li></ul></div>
     <div><h4>Pagamento</h4><ul><li>Pix</li><li>Cartão de crédito em até 4x</li><li>Frete pelos Correios</li></ul></div>
     <p class="base">Material de estudo. Não substitui protocolos institucionais nem supervisão. · CNPJ a definir</p>
   </div>
@@ -504,7 +506,7 @@ const LOJA={
  pix:"",          /* chave Pix: CPF, CNPJ, e-mail, celular (+55...) ou chave aleatória */
  titular:"",      /* nome do titular da conta, sem acentos, até 25 letras */
  cidade:"",       /* cidade do titular, sem acentos, até 15 letras */
- whats:"",        /* WhatsApp com DDI e DDD, só números. Ex.: 5511999999999 */
+ whats:"5571981789491", /* WhatsApp com DDI e DDD, só números. Ex.: 5511999999999 */
  infinitepay:"nursecard",  /* sua InfiniteTag, sem o $. Ativa o cartão em até 4x */
  parcelas:4,
  taxas:[4.20,6.09,7.01,7.91] /* % InfinitePay no link (12/2026): 1x, 2x, 3x, 4x. Repassadas à cliente */,
